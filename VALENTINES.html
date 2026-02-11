@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Valentine Letter</title>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Georgia, serif;
+    background: #1C2A7A; /* Dark Persian Blue */
+  }
+
+  .floating {
+    position: fixed;
+    font-size: 26px;
+    animation: float 18s linear infinite;
+    opacity: 0.85;
+    pointer-events: none;
+  }
+  @keyframes float {
+    from { transform: translateY(110vh) rotate(0deg); }
+    to { transform: translateY(-120vh) rotate(360deg); }
+  }
+
+  .envelope-wrap {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+
+  .envelope {
+    position: relative;
+    width: 300px;
+    height: 190px;
+    background:
+      radial-gradient(circle at 30% 40%, rgba(120,70,30,0.22), transparent 40%),
+      radial-gradient(circle at 70% 60%, rgba(120,70,30,0.18), transparent 45%),
+      linear-gradient(#ead6ac, #d8bc8b);
+    border: 2px solid #9b6a2f;
+    border-radius: 8px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.45);
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .flap {
+    position: absolute;
+    top: -2px; left: -2px;
+    width: calc(100% + 4px);
+    height: 60%;
+    background: linear-gradient(#e7d1a2, #cfae76);
+    clip-path: polygon(0 0, 100% 0, 50% 75%);
+    transform-origin: top center;
+    transition: transform .9s ease;
+    border-bottom: 2px solid #9b6a2f;
+  }
+
+  .stamp {
+    position: absolute;
+    top: 12px; right: 12px;
+    width: 46px; height: 58px;
+    border: 2px dashed #8b5a2b;
+    background: #f2e1c1;
+    color: #6b3e1e;
+    font-size: 12px;
+    display: grid; place-items: center;
+  }
+
+  .wax {
+    position: absolute;
+    bottom: 14px; left: 50%;
+    transform: translateX(-50%);
+    width: 42px; height: 42px;
+    background: radial-gradient(circle at 30% 30%, #b11226, #6b0015);
+    border-radius: 50%;
+    box-shadow: inset 0 0 6px rgba(0,0,0,.6);
+  }
+
+  .lip { position:absolute; opacity:.45; font-size:22px; }
+  .lip.one { top: 58px; left: 18px; }
+  .lip.two { top: 86px; right: 26px; }
+
+  .hint {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #5a3519;
+    font-weight: 600;
+  }
+
+  .letter {
+    position: fixed;
+    inset: 6%;
+    background: linear-gradient(#fff6dc, #f1e3bf);
+    border-radius: 14px;
+    padding: 22px 20px 64px;
+    box-shadow: 0 0 40px rgba(0,0,0,.5);
+    overflow-y: auto;
+    transform: translateY(120%);
+    transition: transform 1s ease;
+  }
+
+  .letter.open { transform: translateY(0); }
+
+  .close-btn {
+    position: fixed;
+    bottom: 20px; right: 20px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: 0;
+    background: #6b3e1e;
+    color: #fff;
+    font-family: inherit;
+    cursor: pointer;
+    display: none;
+  }
+
+  @media (max-width: 480px) {
+    .envelope { width: 260px; height: 170px; }
+    .letter { inset: 5%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="envelope-wrap">
+  <div class="envelope" onclick="openLetter()">
+    <div class="flap" id="flap"></div>
+    <div class="stamp">POST</div>
+    <div class="wax"></div>
+    <div class="lip one">💋</div>
+    <div class="lip two">💋</div>
+    <div class="hint">Click to open</div>
+  </div>
+</div>
+
+<div class="letter" id="letter">
+  <p>to my sweet boy,</p>
+  <p>happy valentines day,</p>
+
+  <p>
+  even though this is our first together i wish for many more to come, i love every thing about you.
+  the way you pay attention to small details, the way you make me feel loved even on my lowest.
+  anything i do will be so much less then you deserve, you actually deserve the world my baby.
+  </p>
+
+  <p>
+  i want us to last, even through every challenge we face, i want us to continue being us and choosing each other every time,
+  i wish i could truly express just how much you mean to me my love.
+  </p>
+
+  <p>
+  i wish upon you everything good, i wish you achieve all your dreams, goals, aspirations and most importantly i want you to remember,
+  no matter where we are in life, i'll always be there for you and you'll always be a part of my life.
+  </p>
+
+  <p>i love you so so much my love.</p>
+  <p style="margin-top:24px;"><b>yours truly,<br>drakshan.</b></p>
+</div>
+
+<button class="close-btn" id="closeBtn" onclick="closeLetter()">Close letter</button>
+
+<audio id="paperSound" preload="auto">
+  <source src="https://assets.mixkit.co/sfx/preview/mixkit-paper-slide-1530.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  function createFloating() {
+    const el = document.createElement("div");
+    el.className = "floating";
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.animationDuration = 14 + Math.random() * 10 + "s";
+    el.innerHTML = Math.random() > 0.5 ? "💗" : "🦇";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 24000);
+  }
+  setInterval(createFloating, 800);
+
+  function openLetter() {
+    document.getElementById('flap').style.transform = "rotateX(180deg)";
+    document.getElementById('paperSound').play().catch(()=>{});
+    setTimeout(() => {
+      document.getElementById('letter').classList.add('open');
+      document.getElementById('closeBtn').style.display = "block";
+    }, 700);
+  }
+
+  function closeLetter() {
+    document.getElementById('letter').classList.remove('open');
+    document.getElementById('closeBtn').style.display = "none";
+    document.getElementById('flap').style.transform = "rotateX(0deg)";
+  }
+</script>
+
+</body>
+</html>
